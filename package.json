@@ -1,0 +1,15 @@
+{
+  "name": "sugarslope",
+  "version": "1.0.0",
+  "description": "Sugarslope: an isometric gumball-rolling race against the clock, in plain HTML and JavaScript.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node tools/build-page.js",
+    "inspect": "node tools/inspect.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

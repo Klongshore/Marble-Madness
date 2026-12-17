@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sugarslope</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" aria-label="Sugarslope game"></canvas>
+
+    <div id="title" class="panel">
+      <h1 class="logo">Sugar<span>slope</span></h1>
+      <p class="tag">Roll Pip the gumball down six candy courses before the clock runs out.</p>
+      <button id="startBtn" class="big" type="button">Start</button>
+      <p class="hint">or press Enter</p>
+      <div class="cols">
+        <section>
+          <h2>Top scores</h2>
+          <ol id="scoreList"></ol>
+        </section>
+        <section class="help">
+          <h2>How to play</h2>
+          <ul>
+            <li><b>Mouse:</b> roll it like a trackball. Click the game to hold the pointer, Esc to let go.</li>
+            <li><b>Keys:</b> arrows or WASD push Pip across the screen.</li>
+            <li><b>Touch:</b> drag anywhere on the game.</li>
+            <li><b>P</b> pause, <b>M</b> sound on or off.</li>
+          </ul>
+          <ul class="legend">
+            <li><i class="sw taffy"></i>Taffy is sticky.</li>
+            <li><i class="sw mint"></i>Mint is slippery.</li>
+            <li><i class="sw wafer"></i>Wafer breaks if you stop on it.</li>
+            <li><i class="sw boost"></i>Sprinkle strips push you along.</li>
+            <li><i class="sw star"></i>Sugar stars give 2 extra seconds.</li>
+            <li>Drops that are too tall crack Pip. Time left over carries on to the next course.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <div id="pausePanel" class="panel small hidden">
+      <h2>Paused</h2>
+      <button id="resumeBtn" class="big" type="button">Resume</button>
+      <button id="quitBtn" type="button">Quit to title</button>
+    </div>
+
+    <div id="namePanel" class="panel small hidden">
+      <h2>New top score!</h2>
+      <p id="nameScore"></p>
+      <form id="nameForm">
+        <label for="nameInput">Your name</label>
+        <input id="nameInput" maxlength="10" autocomplete="off" spellcheck="false">
+        <button class="big" type="submit">Save</button>
+      </form>
+    </div>
+
+    <div id="overPanel" class="panel small hidden">
+      <h2 id="overTitle">Game over</h2>
+      <p id="overScore"></p>
+      <button id="againBtn" class="big" type="button">Play again</button>
+      <button id="titleBtn" type="button">Title screen</button>
+    </div>
+
+    <div class="corner">
+      <button id="pauseBtn" type="button" title="Pause (P)" aria-label="Pause">&#10074;&#10074;</button>
+      <button id="muteBtn" type="button" title="Sound (M)" aria-label="Sound on or off">&#9835;</button>
+    </div>
+  </div>
+
+  <script src="src/iso.js"></script>
+  <script src="src/course.js"></script>
+  <script src="src/physics.js"></script>
+  <script src="src/hazards.js"></script>
+  <script src="src/courses.js"></script>
+  <script src="src/autopilot.js"></script>
+  <script src="src/scores.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
