@@ -136,7 +136,10 @@
   canvas.addEventListener('mousedown', () => {
     sound.unlock();
     if (mode === 'play' && !game.paused && canvas.requestPointerLock) {
-      try { canvas.requestPointerLock(); } catch (err) { /* not allowed here */ }
+      try {
+        const p = canvas.requestPointerLock();
+        if (p && p.catch) p.catch(() => { /* not allowed here; the mouse still works over the game */ });
+      } catch (err) { /* not allowed here */ }
     }
   });
   document.addEventListener('keydown', (e) => {
